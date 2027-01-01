@@ -26,13 +26,28 @@ The practice project uses customer, order, product, and store datasets.
 
 ## Project Structure
 
-- `datasets/` — Practice datasets
-- `sql/` — SQL analysis queries
-- `notebooks/` — Notebook exercises
-- `reports/` — Project findings and documentation
+The current repository is intentionally flat:
+
+- `customers.csv`, `orders.csv`, `products.csv`, `stores.csv` — practice datasets
+- `chapter2_sql_query.sql` — customer segmentation view (VIP / Regular)
+- `chapter3_dashboard_sql_query.sql` — dashboard join query
+- `tests/test_sql_duckdb.py` — executes both SQL files against the CSVs with DuckDB
+- `.github/workflows/` — `security-checks.yml` (gitleaks + SQLFluff) and `sql-tests.yml` (DuckDB)
+- `PROJECT_WORKFLOW.md` — dev → stage → prod → master branch workflow
+
+## Testing the SQL locally
+
+No Databricks workspace needed — DuckDB emulates the
+`workspace.sales_data` namespace:
+
+```powershell
+pip install -r requirements-dev.txt
+pytest tests -q
+```
 
 ## Status
 
-In progress — adding queries, validating results, and building analytics exercises.
+In progress — queries are validated locally with DuckDB and linted with SQLFluff;
+Databricks execution and dashboard exercises continue on the `dev` branch.
 
 *This repository is for personal learning and portfolio development.*
